@@ -66,3 +66,7 @@ jobs:
               gh run delete $run_id || true
             fi
           done
+      
+      - name: Keep workflow active
+        if: always()
+        uses: liskin/gh-workflow-keepalive@v1
